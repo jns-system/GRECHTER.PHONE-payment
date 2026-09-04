@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -100,6 +101,7 @@
             background-size: 400% 400%;
             animation: gradientMove 15s ease infinite;
         }
+
         @keyframes gradientMove {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -191,7 +193,7 @@
 
         <div class="p-5 md:p-6 space-y-6 relative z-20 bg-white/60 rounded-b-[2.5rem] backdrop-blur-sm">
 
-            <!-- 1. The Main Bank Account Block (Two-Tone Pink/Blue Gradient & New Layout) -->
+            <!-- 1. The Main QR Code Block (Two-Tone Pink/Blue Gradient with 3D Tilt) -->
             <section class="opacity-0 animate-fade-in-up" style="animation-delay: 100ms;" id="tiltWrapper">
                 <div id="tiltCard" class="relative overflow-hidden w-full p-6 py-7 rounded-[1.5rem] bg-two-tone border-4 border-white shadow-[0_10px_25px_rgba(236,72,153,0.15)] group">
                     
@@ -200,32 +202,29 @@
 
                     <div class="relative z-10 flex flex-col items-center text-center space-y-1.5 pointer-events-none">
                         
-                        <!-- Account Name (Prominent & Colored) -->
-                        <div style="transform: translateZ(15px);" class="mb-2">
+                        <!-- Account Name -->
+                        <div style="transform: translateZ(15px);" class="mb-1">
                             <p class="text-[16px] tracking-wide drop-shadow-sm">
                                 <span class="text-gray-900 font-black">ชื่อบัญชี</span> 
-                                <span class="text-pink-500 font-black ml-1">บจก.เกรชเตอร์ ริช กรุ๊ป จำกัด</span>
+                                <span class="text-pink-500 font-black ml-1">บจก.เกรชเตอร์ ริช กรุ๊ป</span>
                             </p>
                         </div>
 
-                        <!-- Bank Name (With Pill Border) -->
-                        <div class="inline-flex items-center gap-2 mt-2 mb-2 bg-white/90 px-4 py-2 rounded-full border border-sky-100 shadow-sm backdrop-blur-sm" style="transform: translateZ(20px);">
-                            <div class="w-7 h-7 rounded-full bg-green-50 flex items-center justify-center text-green-500 animate-bounce-sm border border-green-100">
-                                <i data-lucide="landmark" class="w-4 h-4"></i>
+                        <!-- QR Code Image -->
+                        <div class="my-4 w-full flex justify-center" style="transform: translateZ(30px);">
+                            <div class="relative w-[200px] h-[200px] bg-white rounded-2xl border-[4px] border-white shadow-md flex items-center justify-center overflow-hidden">
+                                <!-- รูปภาพ QR Code จากลิงก์ตรงของคุณ -->
+                                <img src="https://img2.pic.in.th/S__11141194.jpg" alt="QR Code Payment" class="w-full h-full object-contain">
                             </div>
-                            <p class="text-[14px] text-sky-700 font-bold tracking-wide">กสิกรไทย / K-plus</p>
                         </div>
                         
-                        <!-- Account Number -->
-                        <div style="transform: translateZ(30px);">
-                            <p class="text-[2.3rem] text-gray-800 font-black my-1 tracking-widest drop-shadow-sm">226-802-8415</p>
+                        <!-- Download Button -->
+                        <div class="flex flex-col gap-2.5 w-full mt-2" style="pointer-events: auto; transform: translateZ(40px);">
+                            <button onclick="downloadAction(event, this)" class="btn-squish flex items-center justify-center gap-2 w-full max-w-[240px] mx-auto bg-gradient-to-r from-pink-300 to-sky-300 hover:from-pink-400 hover:to-sky-400 text-white border-[3px] border-white py-3.5 rounded-2xl text-[15px] font-bold transition-all shadow-md">
+                                <i data-lucide="download" class="w-5 h-5"></i>
+                                บันทึกรูป QR Code
+                            </button>
                         </div>
-                        
-                        <!-- Two-tone Button -->
-                        <button style="pointer-events: auto; transform: translateZ(40px);" onclick="copyToClipboard(event, '2268028415', this)" class="btn-squish mt-3 flex items-center justify-center gap-2 w-full max-w-[230px] mx-auto bg-gradient-to-r from-pink-300 to-sky-300 hover:from-pink-400 hover:to-sky-400 text-white border-[3px] border-white py-3.5 rounded-2xl text-[15px] font-bold transition-all shadow-md">
-                            <i data-lucide="copy" class="w-5 h-5"></i>
-                            คัดลอกเลขที่บัญชี
-                        </button>
                     </div>
                 </div>
             </section>
@@ -283,7 +282,6 @@
 
                 </div>
             </section>
-
         </div>
     </main>
 
@@ -292,7 +290,7 @@
         <div class="bg-green-100 p-1.5 rounded-full text-green-600 border border-green-200">
             <i data-lucide="check" class="w-5 h-5"></i>
         </div>
-        <span id="toastMessage" class="text-[15px] font-bold tracking-wide">คัดลอกสำเร็จ!</span>
+        <span id="toastMessage" class="text-[15px] font-bold tracking-wide">ทำรายการสำเร็จ!</span>
     </div>
 
     <script>
@@ -364,7 +362,7 @@
         tiltCard.addEventListener('touchend', resetTilt);
 
         // ----------------------------------------------------
-        // 3. Clean Shape Confetti Pop on Copy
+        // 3. Clean Shape Confetti Pop on Copy/Download
         // ----------------------------------------------------
         function spawnShapeConfetti(x, y) {
             const count = 30; 
@@ -399,57 +397,39 @@
             }
         }
 
-        // Copy Account Number
-        function copyToClipboard(event, text, btnElement) {
+        // Action for Download Button
+        function downloadAction(event, btnElement) {
+            // Spawn Confetti
             const clickX = event.clientX || event.touches?.[0].clientX || window.innerWidth / 2;
             const clickY = event.clientY || event.touches?.[0].clientY || window.innerHeight / 2;
             spawnShapeConfetti(clickX, clickY);
 
+            // Change Button Visual
             const originalHTML = btnElement.innerHTML;
+            btnElement.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-white"></i> <span class="text-white">บันทึกเรียบร้อย!</span>`;
             
-            btnElement.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-white"></i> <span class="text-white">คัดลอกเรียบร้อย!</span>`;
-            
-            // Remove gradient and set to solid green temporarily
             btnElement.classList.remove('bg-gradient-to-r', 'from-pink-300', 'to-sky-300', 'hover:from-pink-400', 'hover:to-sky-400');
             btnElement.classList.add('bg-green-400', 'border-green-400');
-            
             lucide.createIcons();
 
-            const copyProcess = () => {
-                showToast(`คัดลอกเลขบัญชีสำเร็จ ✨`);
-                setTimeout(() => {
-                    // Revert back to gradient
-                    btnElement.innerHTML = originalHTML;
-                    btnElement.classList.remove('bg-green-400', 'border-green-400');
-                    btnElement.classList.add('bg-gradient-to-r', 'from-pink-300', 'to-sky-300', 'hover:from-pink-400', 'hover:to-sky-400');
-                    lucide.createIcons();
-                }, 2000);
-            };
+            // Trigger Toast
+            showToast(`บันทึก QR Code สำเร็จ ✨`);
 
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(copyProcess);
-            } else {
-                let textArea = document.createElement("textarea");
-                textArea.value = text;
-                textArea.style.position = "fixed";
-                textArea.style.opacity = "0";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                try {
-                    document.execCommand('copy');
-                    copyProcess();
-                } catch (err) {
-                    console.error('Copy failed', err);
-                }
-                textArea.remove();
-            }
+            // Revert Back
+            setTimeout(() => {
+                btnElement.innerHTML = originalHTML;
+                btnElement.classList.remove('bg-green-400', 'border-green-400');
+                btnElement.classList.add('bg-gradient-to-r', 'from-pink-300', 'to-sky-300', 'hover:from-pink-400', 'hover:to-sky-400');
+                lucide.createIcons();
+            }, 2000);
         }
 
-        // Toast Notification Animation
+        // Toast Notification Logic
         let toastTimeout;
         function showToast(message) {
             const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
             
             toast.style.transform = 'translate(-50%, 0) scale(1)';
             toast.style.opacity = '1';
@@ -463,5 +443,3 @@
     </script>
 </body>
 </html>
-
-
